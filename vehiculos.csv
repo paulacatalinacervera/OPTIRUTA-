@@ -1,0 +1,4 @@
+id,tipo,cap_peso,cap_dim_x,cap_dim_y,cap_dim_z
+V1,Camión,200,100,80,60
+V2,Camioneta,150,80,60,50
+V3,Moto,120,70,55,45

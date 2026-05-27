@@ -1,0 +1,21 @@
+id,lat,lon,peso,dim_x,dim_y,dim_z,producto
+C1,4.4489,-75.2322,18,30,20,15,Electrodoméstico
+C2,4.4250,-75.2400,22,25,18,30,Alimentos perecederos
+C3,4.4110,-75.2200,15,40,15,20,Medicamentos
+C4,4.4300,-75.2150,28,20,35,25,Repuestos automotrices
+C5,4.4550,-75.2380,12,15,20,10,Ropa y calzado
+C6,4.4420,-75.2480,20,50,30,15,Muebles
+C7,4.4150,-75.2280,25,35,25,30,Bebidas y licores
+C8,4.4600,-75.2250,16,20,15,40,Tecnología
+C9,4.4350,-75.2550,14,25,30,20,Productos de aseo
+C10,4.4700,-75.2350,30,60,40,20,Material de construcción
+C11,4.4200,-75.2100,10,15,15,15,Juguetes
+C12,4.4500,-75.2450,24,30,45,25,Equipo deportivo
+C13,4.4650,-75.2180,19,40,20,35,Instrumentos musicales
+C14,4.4050,-75.2420,21,25,25,25,Artículos de ferretería
+C15,4.4750,-75.2300,17,35,30,15,Cosmética y perfumería
+C16,4.4400,-75.2220,13,20,20,20,Libros y papelería
+C17,4.4280,-75.2500,26,45,30,40,Productos agrícolas
+C18,4.4450,-75.2150,11,15,25,30,Artículos para mascotas
+C19,4.4100,-75.2380,23,50,20,25,Calzado
+C20,4.4550,-75.2500,15,20,30,20,Equipo de cocina

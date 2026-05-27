@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVRP Solver — Ibagué, Tolima</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="main">
+      <!-- ─── SIDEBAR ──────────────────────────────────── -->
+      <aside class="sidebar" id="sidebar">
+        <h2>Datos cargados</h2>
+        <div class="info-line" id="info-clientes">Clientes: —</div>
+        <div class="info-line" id="info-vehiculos">Vehículos: —</div>
+        <div class="info-line" id="info-deposito">Depósito: —</div>
+        <div id="info-vehiculos-detalle"></div>
+
+        <div class="separator"></div>
+
+        <h2>CSVs</h2>
+        <button class="btn btn-secondary btn-sm" onclick="subirCSV('clientes')">Cargar clientes</button>
+        <button class="btn btn-secondary btn-sm" onclick="subirCSV('vehiculos')">Cargar vehículos</button>
+        <button class="btn btn-secondary btn-sm" onclick="subirCSV('nodos')">Cargar nodos</button>
+        <input type="file" id="file-input" class="hidden-input" accept=".csv" />
+
+        <div class="separator"></div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-calles" checked onchange="toggleModo()" />
+          Distancia real (calles de Ibagué)
+        </label>
+
+        <div class="separator"></div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-voraz" disabled onclick="ejecutarVoraz()">Voraz</button>
+          <button class="btn btn-primary" id="btn-bt" disabled onclick="ejecutarBT()">Backtracking</button>
+          <button class="btn btn-success" id="btn-comparar" disabled onclick="ejecutarComparar()">Comparar ambos</button>
+        </div>
+
+        <button class="btn btn-secondary" id="btn-detalle" disabled onclick="abrirDetalle()">Ver detalle de rutas</button>
+
+        <div class="separator"></div>
+
+        <div id="estado-box" class="estado-box loading">Estado: Iniciando...</div>
+      </aside>
+
+      <!-- ─── MAPA ─────────────────────────────────────── -->
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <!-- ─── BARRA INFERIOR ────────────────────────────── -->
+    <div class="bottom-bar" id="bottom-bar">
+      <div class="table-wrap">
+        <table id="tabla-resultados">
+          <thead>
+            <tr>
+              <th>Algoritmo</th>
+              <th>Distancia (m)</th>
+              <th>Tiempo</th>
+              <th>Rutas</th>
+              <th>Vehículos</th>
+              <th>Modo</th>
+              <th>Mejora vs Voraz</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+      <div class="dp-info" id="dp-info"></div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL DETALLE ───────────────────────────────── -->
+  <div class="modal-overlay" id="modal-detalle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Detalle de rutas</h3>
+        <button class="modal-close" onclick="cerrarDetalle()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <div class="tabs" id="modal-tabs"></div>
+        <div id="modal-contenido"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
